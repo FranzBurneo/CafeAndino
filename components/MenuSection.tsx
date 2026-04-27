@@ -20,10 +20,10 @@ export function MenuSection({
   onAddProduct,
 }: MenuSectionProps) {
   return (
-    <section id="menu" className="scroll-mt-24 py-8 lg:py-12">
-      <div className="sticky top-[64px] z-30 -mx-4 border-y border-[#f4dcc1] bg-[#fff8ed]/92 px-4 py-3 backdrop-blur-xl sm:mx-0 sm:rounded-[1.6rem] sm:border lg:top-20">
-        <div className="mb-3 flex items-end justify-between gap-4">
-          <div>
+    <section id="menu" className="w-full max-w-full scroll-mt-24 py-8 lg:py-12">
+      <div className="sticky top-[64px] z-30 w-full max-w-full overflow-hidden rounded-[1.4rem] border border-[#f4dcc1] bg-[#fff8ed]/92 px-3 py-3 backdrop-blur-xl sm:rounded-[1.6rem] sm:px-4 lg:top-20">
+        <div className="mb-3 flex min-w-0 items-end justify-between gap-4">
+          <div className="min-w-0">
             <p className="text-xs font-black uppercase tracking-[0.18em] text-[#f97316]">
               Menú online
             </p>
@@ -31,7 +31,7 @@ export function MenuSection({
               Explora y agrega
             </h2>
           </div>
-          <span className="hidden rounded-full bg-white px-4 py-2 text-sm font-black text-[#604337] shadow-sm sm:inline-flex">
+          <span className="hidden shrink-0 rounded-full bg-white px-4 py-2 text-sm font-black text-[#604337] shadow-sm sm:inline-flex">
             {filteredProducts.length} productos
           </span>
         </div>
@@ -42,7 +42,7 @@ export function MenuSection({
         />
       </div>
 
-      <div className="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+      <div className="mt-6 grid w-full min-w-0 grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
         {filteredProducts.map((product) => (
           <ProductCard key={product.id} product={product} onAdd={onAddProduct} />
         ))}

@@ -97,13 +97,13 @@ export function HomePage() {
   return (
     <>
       <Navbar />
-      <main>
+      <main className="w-full max-w-full overflow-x-hidden">
         <HeroSection />
         <BenefitsBar />
         <FeaturedProductSection product={featuredProduct} onAdd={addProduct} />
-        <section className="px-4 sm:px-6 lg:px-8">
-          <div className="mx-auto grid max-w-7xl gap-6 lg:grid-cols-[1fr_390px]">
-            <div className="-mx-4 sm:mx-0">
+        <section className="w-full px-4 sm:px-6 lg:px-8">
+          <div className="mx-auto grid w-full max-w-7xl gap-6 lg:grid-cols-[minmax(0,1fr)_390px]">
+            <div className="min-w-0">
               <MenuSection
                 categories={categories}
                 activeCategory={activeCategory}
@@ -112,7 +112,7 @@ export function HomePage() {
                 onAddProduct={addProduct}
               />
             </div>
-            <div className="pb-24 lg:pt-12">
+            <div className="min-w-0 pb-24 lg:pt-12">
               <OrderSummary
                 items={cartItems}
                 subtotal={subtotal}

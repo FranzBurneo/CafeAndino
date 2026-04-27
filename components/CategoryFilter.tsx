@@ -26,11 +26,11 @@ export function CategoryFilter({
 }: CategoryFilterProps) {
   return (
     <div
-      className="no-scrollbar -mx-4 overflow-x-auto px-4 pb-2 sm:mx-0 sm:px-0"
+      className="no-scrollbar w-full max-w-full overflow-x-auto pb-2"
       role="tablist"
       aria-label="Categorías del menú"
     >
-      <div className="flex min-w-max gap-2 lg:flex-wrap">
+      <div className="flex w-max max-w-none gap-2 lg:w-full lg:flex-wrap">
         {categories.map((category) => {
           const active = activeCategory === category.id;
 
@@ -42,7 +42,7 @@ export function CategoryFilter({
               aria-selected={active}
               onClick={() => onSelectCategory(category.id)}
               className={cn(
-                "focus-ring flex items-center gap-2 rounded-2xl border px-4 py-3 text-sm font-black transition",
+                "focus-ring flex max-w-[calc(100vw-2rem)] shrink-0 items-center gap-2 whitespace-nowrap rounded-2xl border px-4 py-3 text-sm font-black transition",
                 active
                   ? "border-[#2a1710] bg-[#2a1710] text-white shadow-xl shadow-[#2a1710]/15"
                   : "border-[#f4dcc1] bg-white text-[#604337] hover:border-[#f97316] hover:bg-[#fff0dd]",
@@ -56,7 +56,7 @@ export function CategoryFilter({
               >
                 {categoryIcons[category.id]}
               </span>
-              {category.name}
+              <span className="truncate">{category.name}</span>
             </button>
           );
         })}
