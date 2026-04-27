@@ -1,0 +1,57 @@
+@import "tailwindcss";
+
+:root {
+  --background: #fff8ed;
+  --foreground: #2a1710;
+  --coffee: #2a1710;
+  --espresso: #4b2e24;
+  --orange: #f97316;
+  --terracotta: #c65d3a;
+  --cream: #ffefd5;
+  --olive: #4d7c0f;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+  background: rgba(249, 115, 22, 0.24);
+}
+
+.focus-ring {
+  outline: 2px solid transparent;
+  outline-offset: 3px;
+}
+
+.focus-ring:focus-visible {
+  outline-color: var(--orange);
+}
+
+.qr-grid {
+  background:
+    linear-gradient(90deg, #2a1710 9px, transparent 9px) 0 0 / 30px 30px,
+    linear-gradient(#2a1710 9px, transparent 9px) 0 0 / 30px 30px,
+    linear-gradient(90deg, transparent 17px, rgba(42, 23, 16, 0.13) 17px) 0 0 / 30px 30px,
+    linear-gradient(transparent 17px, rgba(42, 23, 16, 0.13) 17px) 0 0 / 30px 30px,
+    #fff8ed;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
